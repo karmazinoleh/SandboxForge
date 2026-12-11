@@ -1,0 +1,4 @@
+## Append samples of your project ##
+resources:
+- sandbox_v1alpha1_agentsandbox.yaml
+# +kubebuilder:scaffold:manifestskustomizesamples
