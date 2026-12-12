@@ -1,5 +1,5 @@
 # Image URL to use all building/pushing image targets
-IMG ?= controller:latest
+IMG = sandboxforge-operator:v0.0.1
 # YEAR defines the year value used for substituting the YEAR placeholder in the boilerplate header.
 YEAR ?= $(shell date +%Y)
 
@@ -176,6 +176,12 @@ deploy: manifests kustomize ## Deploy controller to the K8s cluster specified in
 .PHONY: undeploy
 undeploy: kustomize ## Undeploy controller from the K8s cluster specified in ~/.kube/config. Call with ignore-not-found=true to ignore resource not found errors during deletion.
 	"$(KUSTOMIZE)" build config/default | "$(KUBECTL)" delete --ignore-not-found=$(ignore-not-found) -f -
+
+KIND_CLUSTER_NAME ?= sandbox
+
+.PHONY: kind-up
+kind-up: ## Create a local kind cluster (name: $(KIND_CLUSTER_NAME)) and switch kubectl context to it.
+	"$(KIND)" create cluster --name "$(KIND_CLUSTER_NAME)"
 
 ##@ Dependencies
 
