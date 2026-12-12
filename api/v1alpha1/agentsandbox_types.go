@@ -24,6 +24,24 @@ import (
 // EDIT THIS FILE!  THIS IS SCAFFOLDING FOR YOU TO OWN!
 // NOTE: json tags are required.  Any new fields you add must have json tags for the fields to be serialized.
 
+type LifecycleSpec struct {
+
+	// +kubebuilder:validation:XValidation:rule=duration(self) > duration('0s')
+	// +kubebuilder:default="10m"
+	Ttl metav1.Duration `json:"ttl"`
+}
+
+type RuntimeSpec struct {
+	// +required
+	// +kubebuilder:default="python"
+	// +kubebuilder:validation:Enum=python;node;go
+	Type string `json:"type"`
+
+	// +optional
+	// +kubebuilder:default="3.13"
+	Version string `json:"version,omitempty"`
+}
+
 // AgentSandboxSpec defines the desired state of AgentSandbox
 type AgentSandboxSpec struct {
 	// INSERT ADDITIONAL SPEC FIELDS - desired state of cluster
@@ -31,9 +49,11 @@ type AgentSandboxSpec struct {
 	// The following markers will use OpenAPI v3 schema to validate the value
 	// More info: https://book.kubebuilder.io/reference/markers/crd-validation.html
 
-	// foo is an example field of AgentSandbox. Edit agentsandbox_types.go to remove/update
+	// +required
+	Runtime RuntimeSpec `json:"runtime"`
+
 	// +optional
-	Foo *string `json:"foo,omitempty"`
+	Lifecycle LifecycleSpec `json:"lifecycle,omitempty"`
 }
 
 // AgentSandboxStatus defines the observed state of AgentSandbox.

@@ -1,11 +1,32 @@
+---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  labels:
-    app.kubernetes.io/name: sandbox
-    app.kubernetes.io/managed-by: kustomize
   name: manager-role
 rules:
-- apiGroups: [""]
-  resources: ["pods"]
-  verbs: ["get", "list", "watch"]
+- apiGroups:
+  - sandbox.sandboxforge.dev
+  resources:
+  - agentsandboxes
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - sandbox.sandboxforge.dev
+  resources:
+  - agentsandboxes/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - sandbox.sandboxforge.dev
+  resources:
+  - agentsandboxes/status
+  verbs:
+  - get
+  - patch
+  - update

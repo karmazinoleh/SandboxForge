@@ -16,9 +16,9 @@ API-контракт платформи: користувач створює `Ag
 - [ ] Status-підресурс за схемою design §3.1: `phase`, `observedGeneration`, `conditions`, `runtime` (podName, endpoint), `allocated`, `lifecycle` (createdAt, readyAt, expiresAt).
 - [ ] CRD згенерований (`make manifests`) і встановлений; `kubectl apply -f config/samples/` приймає зразок із design §1.
 - [ ] Admission-валідація: `runtime.type ∈ {python, node, go}` (enum); відсутні/негативні `ttl`, `startupTimeout`, `resources` → reject із человекочитаемою помилкою.
-- [ ] Defaulting: `isolation: standard`, `networkProfile: restricted`, `readOnlyRootFilesystem: true`, `ttl: 30m`, `startupTimeout: 2m`.
+- [ ] Defaulting: `isolation: standard`, `networkProfile: restricted`, `readOnlyRootFilesystem: true`, `ttl: 10m`, `startupTimeout: 2m`.
 - [ ] `+kubebuilder:printcolumn` для phase та expiresAt — видно у `kubectl get agentsandboxes`.
-- [ ] Unit-тести defaulting/валідації: валідний зразок; невалідний runtime.type; відсутній ttl → дефолт 30m.
+- [ ] Unit-тести defaulting/валідації: валідний зразок; невалідний runtime.type; відсутній ttl → дефолт 10m.
 
 ## Поза обсягом
 

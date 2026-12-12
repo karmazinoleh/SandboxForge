@@ -96,7 +96,7 @@ POST /api/v1/sandboxes
 ### Приклад того, як це виглядатиме для користувача
 
 ```yaml
-apiVersion: sandboxforge.dev/v1alpha1
+apiVersion: sandbox.sandboxforge.dev/v1alpha1
 kind: AgentSandbox
 metadata:
   name: python-analysis-001
@@ -293,7 +293,7 @@ status:
 Описує пул підготовлених worker-ів:
 
 ```yaml
-apiVersion: sandboxforge.dev/v1alpha1
+apiVersion: sandbox.sandboxforge.dev/v1alpha1
 kind: SandboxPool
 metadata:
   name: python-standard
